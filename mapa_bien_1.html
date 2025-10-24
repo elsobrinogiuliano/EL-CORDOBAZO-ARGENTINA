@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cordobazo - Mapa Conceptual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            background: white;
+            border-radius: 12px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        /* FONDO */
+        .fondo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background-image: url('images/AaAZGGwpatTs.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            z-index: 0;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 1;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .titulo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            color: #8B0000;
+            margin-bottom: 8px;
+        }
+
+        .titulo p {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* ESTRUCTURA PRINCIPAL */
+        .mapa-estructura {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* NIVEL 1 - CENTRO */
+        .nivel-1 {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .burbuja-central {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(139, 0, 0, 0.4);
+            border: 4px solid white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .burbuja-central h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .burbuja-central p {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* FLECHAS HACIA ABAJO */
+        .flecha-abajo {
+            font-size: 32px;
+            color: #8B0000;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* NIVEL 2 - CAUSAS, PROTAGONISTAS, PROCESO */
+        .nivel-2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .seccion-nivel2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .burbuja-grande {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .burbuja-grande:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        .burbuja-grande.causas {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+            color: white;
+        }
+
+        .burbuja-grande.protagonistas {
+            background: linear-gradient(135deg, #4ECDC4 0%, #6FE7D9 100%);
+            color: white;
+        }
+
+        .burbuja-grande.proceso {
+            background: linear-gradient(135deg, #95E1D3 0%, #B8F3E8 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .burbuja-contenido {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        /* SUBNIVELES */
+        .subnivel {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .burbuja-pequena {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 2px solid white;
+            font-size: 9px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .burbuja-pequena:hover {
+            transform: scale(1.08);
+        }
+
+        .burbuja-pequena strong {
+            font-weight: 700;
+            font-size: 9px;
+            margin-bottom: 3px;
+        }
+
+        /* COLORES CAUSAS */
+        .burbuja-pequena.causa1 {
+            background: linear-gradient(135deg, #FF8A80 0%, #FFAB91 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa2 {
+            background: linear-gradient(135deg, #FF7043 0%, #FF8A65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa3 {
+            background: linear-gradient(135deg, #F4511E 0%, #FF6E40 100%);
+            color: white;
+        }
+
+        /* COLORES PROTAGONISTAS */
+        .burbuja-pequena.prot1 {
+            background: linear-gradient(135deg, #26C6DA 0%, #4DD0E1 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.prot2 {
+            background: linear-gradient(135deg, #00BCD4 0%, #00ACC1 100%);
+            color: white;
+        }
+
+        /* COLORES PROCESO */
+        .burbuja-pequena.proc1 {
+            background: linear-gradient(135deg, #81C784 0%, #A5D6A7 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc2 {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc3 {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+        }
+
+        /* NIVEL 3 - CONSECUENCIAS, SOLUCIONES, ACTORES */
+        .nivel-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+        }
+
+        .seccion-nivel3 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .burbuja-grande.consecuencias {
+            background: linear-gradient(135deg, #FFD93D 0%, #FFE66D 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-grande.soluciones {
+            background: linear-gradient(135deg, #A8E6CF 0%, #C8F7E4 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-grande.actores {
+            background: linear-gradient(135deg, #B19CD9 0%, #D4A5D9 100%);
+            color: white;
+        }
+
+        /* COLORES CONSECUENCIAS */
+        .burbuja-pequena.cons1 {
+            background: linear-gradient(135deg, #FDD835 0%, #FFEE58 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-pequena.cons2 {
+            background: linear-gradient(135deg, #FBC02D 0%, #FDD835 100%);
+            color: #1a1a2e;
+        }
+
+        /* COLORES SOLUCIONES */
+        .burbuja-pequena.sol1 {
+            background: linear-gradient(135deg, #7CB342 0%, #9CCC65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.sol2 {
+            background: linear-gradient(135deg, #558B2F 0%, #7CB342 100%);
+            color: white;
+        }
+
+        /* COLORES ACTORES */
+        .burbuja-pequena.act1 {
+            background: linear-gradient(135deg, #AB47BC 0%, #BA68C8 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act2 {
+            background: linear-gradient(135deg, #9C27B0 0%, #AB47BC 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act3 {
+            background: linear-gradient(135deg, #8E24AA 0%, #9C27B0 100%);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .nivel-2, .nivel-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .burbuja-central {
+                width: 150px;
+                height: 150px;
+            }
+
+            .burbuja-grande {
+                width: 120px;
+                height: 120px;
+            }
+
+            .burbuja-pequena {
+                width: 85px;
+                height: 85px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .titulo h1 {
+                font-size: 36px;
+            }
+
+            .nivel-2, .nivel-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .burbuja-central {
+                width: 130px;
+                height: 130px;
+            }
+
+            .burbuja-grande {
+                width: 110px;
+                height: 110px;
+            }
+
+            .burbuja-pequena {
+                width: 80px;
+                height: 80px;
+            }
+
+            .subnivel {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fondo"></div>
+        
+        <div class="contenido">
+            <div class="titulo">
+                <h1>🔥 EL CORDOBAZO 🔥</h1>
+                <p>29 de mayo de 1969 | Mapa Conceptual Visual</p>
+            </div>
+
+            <div class="mapa-estructura">
+                <!-- NIVEL 1: CENTRO -->
+                <div class="nivel-1">
+                    <div class="burbuja-central">
+                        <h2>CORDOBAZO</h2>
+                        <p>29 Mayo 1969</p>
+                    </div>
+                </div>
+
+                <div class="flecha-abajo">⬇️ ⬇️ ⬇️</div>
+
+                <!-- NIVEL 2: CAUSAS, PROTAGONISTAS, PROCESO -->
+                <div class="nivel-2">
+                    <!-- CAUSAS -->
+                    <div class="seccion-nivel2">
+                        <div class="burbuja-grande causas">
+                            <div class="burbuja-titulo">📋 CAUSAS</div>
+                            <div class="burbuja-contenido">Políticas<br>Económicas<br>Sociales</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena causa1">
+                                <strong>Control<br>Político</strong><br>Represión
+                            </div>
+                            <div class="burbuja-pequena causa2">
+                                <strong>Ajuste<br>Económico</strong><br>Inflación
+                            </div>
+                            <div class="burbuja-pequena causa3">
+                                <strong>Represión<br>Estatal</strong><br>Violencia
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROTAGONISTAS -->
+                    <div class="seccion-nivel2">
+                        <div class="burbuja-grande protagonistas">
+                            <div class="burbuja-titulo">👥 PROTAGONISTAS</div>
+                            <div class="burbuja-contenido">Obreros<br>Estudiantes<br>Sindicatos</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena prot1">
+                                <strong>Movimiento<br>Obrero</strong><br>SMATA
+                            </div>
+                            <div class="burbuja-pequena prot2">
+                                <strong>Movimiento<br>Estudiantil</strong><br>Autonomía
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROCESO -->
+                    <div class="seccion-nivel2">
+                        <div class="burbuja-grande proceso">
+                            <div class="burbuja-titulo">⚡ PROCESO</div>
+                            <div class="burbuja-contenido">Escalada<br>Conflicto<br>Ocupación</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena proc1">
+                                <strong>Paro<br>General</strong><br>37 horas
+                            </div>
+                            <div class="burbuja-pequena proc2">
+                                <strong>Marchas<br>Conjuntas</strong><br>Masivas
+                            </div>
+                            <div class="burbuja-pequena proc3">
+                                <strong>Levantamiento<br>Masivo</strong><br>20 horas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flecha-abajo">⬇️ ⬇️ ⬇️</div>
+
+                <!-- NIVEL 3: CONSECUENCIAS, SOLUCIONES, ACTORES -->
+                <div class="nivel-3">
+                    <!-- CONSECUENCIAS -->
+                    <div class="seccion-nivel3">
+                        <div class="burbuja-grande consecuencias">
+                            <div class="burbuja-titulo">🔥 CONSECUENCIAS</div>
+                            <div class="burbuja-contenido">Inmediatas<br>Largo Plazo<br>Legado</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena cons1">
+                                <strong>Caída<br>Onganía</strong><br>1970
+                            </div>
+                            <div class="burbuja-pequena cons2">
+                                <strong>Violencia<br>Normalizada</strong><br>Represión
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOLUCIONES -->
+                    <div class="seccion-nivel3">
+                        <div class="burbuja-grande soluciones">
+                            <div class="burbuja-titulo">⚔️ SOLUCIONES</div>
+                            <div class="burbuja-contenido">Pacífica<br>Diálogo<br>Violenta</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena sol1">
+                                <strong>Pacífica</strong><br>Diálogo
+                            </div>
+                            <div class="burbuja-pequena sol2">
+                                <strong>Violenta</strong><br>Lucha Armada
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTORES -->
+                    <div class="seccion-nivel3">
+                        <div class="burbuja-grande actores">
+                            <div class="burbuja-titulo">🎯 ACTORES</div>
+                            <div class="burbuja-contenido">Movimientos<br>Gobiernos<br>Interpelados</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena act1">
+                                <strong>Movimientos<br>Obreros</strong><br>SMATA
+                            </div>
+                            <div class="burbuja-pequena act2">
+                                <strong>Movimientos<br>Estudiantiles</strong><br>Universidad
+                            </div>
+                            <div class="burbuja-pequena act3">
+                                <strong>Gobiernos</strong><br>Represión
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

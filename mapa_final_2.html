@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cordobazo - Mapa Conceptual Visual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* FONDO CON IMÁGENES */
+        .fondo-historico {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.08;
+            background-size: cover;
+            background-position: center;
+            background-image: url('images/AaAZGGwpatTs.jpg');
+            z-index: 0;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 1;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 52px;
+            font-weight: 800;
+            color: #8B0000;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .titulo p {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* CANVAS PARA LÍNEAS */
+        .mapa-canvas {
+            position: relative;
+            width: 100%;
+            height: 900px;
+            margin-bottom: 30px;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* CENTRO - TEMA PRINCIPAL */
+        .centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .burbuja-central {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(139, 0, 0, 0.4);
+            border: 4px solid white;
+        }
+
+        .burbuja-central h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .burbuja-central p {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* BURBUJAS PRINCIPALES */
+        .burbuja {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            width: 130px;
+            height: 130px;
+        }
+
+        .burbuja:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .burbuja-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .burbuja-contenido {
+            font-size: 10px;
+            line-height: 1.3;
+            font-weight: 500;
+        }
+
+        /* COLORES BURBUJAS PRINCIPALES */
+        .burbuja.causas {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+            color: white;
+        }
+
+        .burbuja.protagonistas {
+            background: linear-gradient(135deg, #4ECDC4 0%, #6FE7D9 100%);
+            color: white;
+        }
+
+        .burbuja.proceso {
+            background: linear-gradient(135deg, #95E1D3 0%, #B8F3E8 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja.consecuencias {
+            background: linear-gradient(135deg, #FFD93D 0%, #FFE66D 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja.soluciones {
+            background: linear-gradient(135deg, #A8E6CF 0%, #C8F7E4 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja.actores {
+            background: linear-gradient(135deg, #B19CD9 0%, #D4A5D9 100%);
+            color: white;
+        }
+
+        /* BURBUJAS SECUNDARIAS */
+        .burbuja-pequena {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 2px solid white;
+            width: 95px;
+            height: 95px;
+            z-index: 3;
+            font-size: 9px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .burbuja-pequena:hover {
+            transform: scale(1.08);
+        }
+
+        .burbuja-pequena strong {
+            font-weight: 700;
+            font-size: 9px;
+            margin-bottom: 2px;
+        }
+
+        /* COLORES BURBUJAS SECUNDARIAS */
+        .burbuja-pequena.causa1 {
+            background: linear-gradient(135deg, #FF8A80 0%, #FFAB91 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa2 {
+            background: linear-gradient(135deg, #FF7043 0%, #FF8A65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa3 {
+            background: linear-gradient(135deg, #F4511E 0%, #FF6E40 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.prot1 {
+            background: linear-gradient(135deg, #26C6DA 0%, #4DD0E1 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.prot2 {
+            background: linear-gradient(135deg, #00BCD4 0%, #00ACC1 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc1 {
+            background: linear-gradient(135deg, #81C784 0%, #A5D6A7 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc2 {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc3 {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.cons1 {
+            background: linear-gradient(135deg, #FDD835 0%, #FFEE58 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-pequena.cons2 {
+            background: linear-gradient(135deg, #FBC02D 0%, #FDD835 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-pequena.sol1 {
+            background: linear-gradient(135deg, #7CB342 0%, #9CCC65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.sol2 {
+            background: linear-gradient(135deg, #558B2F 0%, #7CB342 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act1 {
+            background: linear-gradient(135deg, #AB47BC 0%, #BA68C8 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act2 {
+            background: linear-gradient(135deg, #9C27B0 0%, #AB47BC 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act3 {
+            background: linear-gradient(135deg, #8E24AA 0%, #9C27B0 100%);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .mapa-canvas {
+                height: 800px;
+            }
+
+            .burbuja-central {
+                width: 140px;
+                height: 140px;
+            }
+
+            .burbuja {
+                width: 110px;
+                height: 110px;
+            }
+
+            .burbuja-pequena {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .titulo h1 {
+                font-size: 36px;
+            }
+
+            .mapa-canvas {
+                height: 600px;
+            }
+
+            svg {
+                display: none;
+            }
+
+            .burbuja-central {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 0 auto 30px;
+            }
+
+            .burbuja {
+                position: relative;
+                margin: 15px auto;
+            }
+
+            .burbuja-pequena {
+                position: relative;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fondo-historico"></div>
+        
+        <div class="contenido">
+            <div class="titulo">
+                <h1>🔥 EL CORDOBAZO 🔥</h1>
+                <p>29 de mayo de 1969 | Mapa Conceptual Visual</p>
+            </div>
+
+            <div class="mapa-canvas">
+                <!-- SVG PARA LÍNEAS DE CONEXIÓN -->
+                <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet">
+                    <!-- LÍNEAS PRINCIPALES DEL CENTRO A NIVEL 1 -->
+                    <!-- Arriba izquierda - CAUSAS -->
+                    <line x1="700" y1="450" x2="350" y2="200" stroke="#FF6B6B" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+                    <!-- Arriba derecha - PROTAGONISTAS -->
+                    <line x1="700" y1="450" x2="1050" y2="200" stroke="#4ECDC4" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+                    <!-- Arriba centro - PROCESO -->
+                    <line x1="700" y1="450" x2="700" y2="100" stroke="#95E1D3" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+                    <!-- Abajo izquierda - CONSECUENCIAS -->
+                    <line x1="700" y1="450" x2="350" y2="700" stroke="#FFD93D" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+                    <!-- Abajo derecha - SOLUCIONES -->
+                    <line x1="700" y1="450" x2="1050" y2="700" stroke="#A8E6CF" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+                    <!-- Abajo centro - ACTORES -->
+                    <line x1="700" y1="450" x2="700" y2="800" stroke="#B19CD9" stroke-width="2" opacity="0.5" stroke-dasharray="5,5"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - CAUSAS -->
+                    <line x1="350" y1="200" x2="200" y2="80" stroke="#FF8A80" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="350" y1="200" x2="350" y2="50" stroke="#FF7043" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="350" y1="200" x2="500" y2="80" stroke="#F4511E" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - PROTAGONISTAS -->
+                    <line x1="1050" y1="200" x2="900" y2="80" stroke="#26C6DA" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="1050" y1="200" x2="1200" y2="80" stroke="#00BCD4" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - PROCESO -->
+                    <line x1="700" y1="100" x2="550" y2="20" stroke="#81C784" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="700" y1="100" x2="700" y2="0" stroke="#66BB6A" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="700" y1="100" x2="850" y2="20" stroke="#4CAF50" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - CONSECUENCIAS -->
+                    <line x1="350" y1="700" x2="200" y2="820" stroke="#FDD835" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="350" y1="700" x2="500" y2="820" stroke="#FBC02D" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - SOLUCIONES -->
+                    <line x1="1050" y1="700" x2="900" y2="820" stroke="#7CB342" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="1050" y1="700" x2="1200" y2="820" stroke="#558B2F" stroke-width="1.5" opacity="0.4"/>
+
+                    <!-- LÍNEAS SECUNDARIAS - ACTORES -->
+                    <line x1="700" y1="800" x2="550" y2="880" stroke="#AB47BC" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="700" y1="800" x2="700" y2="900" stroke="#9C27B0" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="700" y1="800" x2="850" y2="880" stroke="#8E24AA" stroke-width="1.5" opacity="0.4"/>
+                </svg>
+
+                <!-- CENTRO - TEMA PRINCIPAL -->
+                <div class="centro">
+                    <div class="burbuja-central">
+                        <h2>CORDOBAZO</h2>
+                        <p>29 Mayo 1969</p>
+                    </div>
+                </div>
+
+                <!-- NIVEL 1: BURBUJAS PRINCIPALES -->
+
+                <!-- CAUSAS (Arriba Izquierda) -->
+                <div class="burbuja causas" style="top: 100px; left: 260px;">
+                    <div class="burbuja-titulo">📋 CAUSAS</div>
+                    <div class="burbuja-contenido">Políticas<br>Económicas<br>Sociales</div>
+                </div>
+
+                <!-- PROTAGONISTAS (Arriba Derecha) -->
+                <div class="burbuja protagonistas" style="top: 100px; right: 260px;">
+                    <div class="burbuja-titulo">👥 PROTAGONISTAS</div>
+                    <div class="burbuja-contenido">Obreros<br>Estudiantes<br>Sindicatos</div>
+                </div>
+
+                <!-- PROCESO (Arriba Centro) -->
+                <div class="burbuja proceso" style="top: 20px; left: 50%; transform: translateX(-50%);">
+                    <div class="burbuja-titulo">⚡ PROCESO</div>
+                    <div class="burbuja-contenido">Escalada<br>Conflicto<br>Ocupación</div>
+                </div>
+
+                <!-- CONSECUENCIAS (Abajo Izquierda) -->
+                <div class="burbuja consecuencias" style="bottom: 100px; left: 260px;">
+                    <div class="burbuja-titulo">🔥 CONSECUENCIAS</div>
+                    <div class="burbuja-contenido">Inmediatas<br>Largo Plazo<br>Legado</div>
+                </div>
+
+                <!-- SOLUCIONES (Abajo Derecha) -->
+                <div class="burbuja soluciones" style="bottom: 100px; right: 260px;">
+                    <div class="burbuja-titulo">⚔️ SOLUCIONES</div>
+                    <div class="burbuja-contenido">Pacífica<br>Diálogo<br>Violenta</div>
+                </div>
+
+                <!-- ACTORES (Abajo Centro) -->
+                <div class="burbuja actores" style="bottom: 20px; left: 50%; transform: translateX(-50%);">
+                    <div class="burbuja-titulo">🎯 ACTORES</div>
+                    <div class="burbuja-contenido">Movimientos<br>Gobiernos<br>Interpelados</div>
+                </div>
+
+                <!-- NIVEL 2: BURBUJAS SECUNDARIAS -->
+
+                <!-- CAUSAS DETALLADAS -->
+                <div class="burbuja-pequena causa1" style="top: 20px; left: 120px;">
+                    <strong>Control<br>Político</strong><br>Represión
+                </div>
+                <div class="burbuja-pequena causa2" style="top: 20px; left: 280px;">
+                    <strong>Ajuste<br>Económico</strong><br>Inflación 40%
+                </div>
+                <div class="burbuja-pequena causa3" style="top: 20px; left: 440px;">
+                    <strong>Represión<br>Estatal</strong><br>Violencia
+                </div>
+
+                <!-- PROTAGONISTAS DETALLADOS -->
+                <div class="burbuja-pequena prot1" style="top: 20px; right: 440px;">
+                    <strong>Movimiento<br>Obrero</strong><br>SMATA
+                </div>
+                <div class="burbuja-pequena prot2" style="top: 20px; right: 120px;">
+                    <strong>Movimiento<br>Estudiantil</strong><br>Autonomía
+                </div>
+
+                <!-- PROCESO DETALLADO -->
+                <div class="burbuja-pequena proc1" style="top: 0px; left: 420px;">
+                    <strong>Paro<br>General</strong><br>37 horas
+                </div>
+                <div class="burbuja-pequena proc2" style="top: 0px; left: 50%; transform: translateX(-50%);">
+                    <strong>Marchas<br>Conjuntas</strong><br>Masivas
+                </div>
+                <div class="burbuja-pequena proc3" style="top: 0px; right: 420px;">
+                    <strong>Levantamiento<br>Masivo</strong><br>20 horas
+                </div>
+
+                <!-- CONSECUENCIAS DETALLADAS -->
+                <div class="burbuja-pequena cons1" style="bottom: 20px; left: 120px;">
+                    <strong>Caída<br>Onganía</strong><br>1970
+                </div>
+                <div class="burbuja-pequena cons2" style="bottom: 20px; left: 280px;">
+                    <strong>Violencia<br>Normalizada</strong><br>Represión
+                </div>
+
+                <!-- SOLUCIONES DETALLADAS -->
+                <div class="burbuja-pequena sol1" style="bottom: 20px; right: 280px;">
+                    <strong>Pacífica</strong><br>Diálogo
+                </div>
+                <div class="burbuja-pequena sol2" style="bottom: 20px; right: 120px;">
+                    <strong>Violenta</strong><br>Lucha Armada
+                </div>
+
+                <!-- ACTORES DETALLADOS -->
+                <div class="burbuja-pequena act1" style="bottom: 0px; left: 420px;">
+                    <strong>Movimientos<br>Obreros</strong><br>SMATA
+                </div>
+                <div class="burbuja-pequena act2" style="bottom: 0px; left: 50%; transform: translateX(-50%);">
+                    <strong>Movimientos<br>Estudiantiles</strong><br>Universidad
+                </div>
+                <div class="burbuja-pequena act3" style="bottom: 0px; right: 420px;">
+                    <strong>Gobiernos</strong><br>Represión
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

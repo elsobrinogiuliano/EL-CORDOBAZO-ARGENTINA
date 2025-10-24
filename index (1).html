@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cordobazo - Mapa Conceptual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #ecf0f1 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            color: #8B0000;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .header-line {
+            width: 100px;
+            height: 3px;
+            background: #8B0000;
+            margin: 0 auto 30px;
+        }
+
+        .header-image {
+            max-width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* SECCIONES */
+        .seccion {
+            margin-bottom: 50px;
+        }
+
+        .seccion-titulo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #8B0000;
+        }
+
+        .seccion-icon {
+            font-size: 28px;
+        }
+
+        .seccion-titulo h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #8B0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* GRID DE CAJAS */
+        .cajas-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cajas-grid.tres {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .cajas-grid.dos {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        .cajas-grid.cinco {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .cajas-grid.cuatro {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        /* CAJA */
+        .caja {
+            padding: 25px;
+            border-radius: 10px;
+            border: 3px solid;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .caja:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        /* COLORES DE CAJAS */
+        .caja.rojo {
+            border-color: #8B0000;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+        }
+
+        .caja.azul {
+            border-color: #1E90FF;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+        }
+
+        .caja.verde {
+            border-color: #228B22;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        }
+
+        .caja.naranja {
+            border-color: #FF8C00;
+            background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+        }
+
+        .caja.purpura {
+            border-color: #8B008B;
+            background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+        }
+
+        .caja-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .caja.rojo .caja-titulo {
+            color: #8B0000;
+        }
+
+        .caja.azul .caja-titulo {
+            color: #1E90FF;
+        }
+
+        .caja.verde .caja-titulo {
+            color: #228B22;
+        }
+
+        .caja.naranja .caja-titulo {
+            color: #FF8C00;
+        }
+
+        .caja.purpura .caja-titulo {
+            color: #8B008B;
+        }
+
+        .caja-contenido {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .caja-contenido strong {
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        /* IMAGEN EN CAJA */
+        .caja-imagen {
+            width: 100%;
+            height: 150px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .caja-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .cajas-grid.tres {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cajas-grid.dos {
+                grid-template-columns: 1fr;
+            }
+
+            .cajas-grid.cinco {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cajas-grid.cuatro {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .cajas-grid.tres,
+            .cajas-grid.dos,
+            .cajas-grid.cinco,
+            .cajas-grid.cuatro {
+                grid-template-columns: 1fr;
+            }
+
+            .caja {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>EL CORDOBAZO</h1>
+            <p>29 de mayo de 1969 | Córdoba, Argentina</p>
+            <div class="header-line"></div>
+            <div class="header-image">
+                <img src="images/AaAZGGwpatTs.jpg" alt="El Cordobazo - Manifestación masiva">
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: CAUSAS ESTRUCTURALES -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">📋</span>
+                <h2>Causas Estructurales: El Fracaso de la Disciplina Estatal</h2>
+            </div>
+            <div class="cajas-grid tres">
+                <div class="caja rojo">
+                    <div class="caja-titulo">🏛️ Control Político</div>
+                    <div class="caja-contenido">
+                        <strong>Eliminación de actividad política y libertades democráticas</strong><br>
+                        Represión constante del gobierno de Onganía (1966-1970). Prohibición de manifestaciones y derechos políticos.
+                    </div>
+                </div>
+                <div class="caja azul">
+                    <div class="caja-titulo">💰 Ajuste Económico</div>
+                    <div class="caja-contenido">
+                        <strong>Congelamiento salarial y eliminación de conquistas obreras</strong><br>
+                        Inflación del 40% sin aumento de salarios. Supresión del sábado inglés (media jornada laboral).
+                    </div>
+                </div>
+                <div class="caja verde">
+                    <div class="caja-titulo">⚡ Represión Constante</div>
+                    <div class="caja-contenido">
+                        <strong>Violencia estatal que generó radicalización masiva</strong><br>
+                        Represión indiscriminada contra trabajadores y estudiantes. Generó descontento generalizado.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: PROTAGONISTAS -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">👥</span>
+                <h2>Protagonistas: Alianza Estratégica</h2>
+            </div>
+            <div class="cajas-grid dos">
+                <div class="caja purpura">
+                    <div class="caja-imagen">
+                        <img src="images/WC28U7debNHH.jpg" alt="Movimiento Obrero">
+                    </div>
+                    <div class="caja-titulo">🔧 Movimiento Obrero</div>
+                    <div class="caja-contenido">
+                        <strong>SMATA (sindicato automotriz)</strong><br>
+                        Liderazgo: Tosco y Torres<br>
+                        Demandas salariales y por autonomía sindical
+                    </div>
+                </div>
+                <div class="caja rojo">
+                    <div class="caja-imagen">
+                        <img src="images/1RMAKSiEq74A.jpg" alt="Movimiento Estudiantil">
+                    </div>
+                    <div class="caja-titulo">🎓 Movimiento Estudiantil</div>
+                    <div class="caja-contenido">
+                        <strong>Lucha por autonomía universitaria</strong><br>
+                        Contra intervención militar<br>
+                        Represión previa que los radicalizó
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: PROCESO -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">⚡</span>
+                <h2>Proceso: Escalada del Conflicto</h2>
+            </div>
+            <div class="cajas-grid tres">
+                <div class="caja azul">
+                    <div class="caja-titulo">📢 Paro General</div>
+                    <div class="caja-contenido">
+                        <strong>Movilización sindical masiva</strong><br>
+                        Paro de 37 horas convocado por SMATA y Luz y Fuerza. Coordinación de dos CGT.
+                    </div>
+                </div>
+                <div class="caja verde">
+                    <div class="caja-titulo">🚶 Marchas Conjuntas</div>
+                    <div class="caja-contenido">
+                        <strong>Unión de obreros y estudiantes</strong><br>
+                        Manifestaciones masivas en las calles de Córdoba. Ocupación del centro de la ciudad.
+                    </div>
+                </div>
+                <div class="caja purpura">
+                    <div class="caja-titulo">🔥 Levantamiento Masivo</div>
+                    <div class="caja-contenido">
+                        <strong>Insurrección popular sin precedentes</strong><br>
+                        20 horas de ocupación de la ciudad. Muerte de Máximo Mena como punto de quiebre.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: CONSECUENCIAS INMEDIATAS -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">🔥</span>
+                <h2>Consecuencias Inmediatas (1969-1970)</h2>
+            </div>
+            <div class="cajas-grid dos">
+                <div class="caja naranja">
+                    <div class="caja-titulo">📉 Caída de Onganía</div>
+                    <div class="caja-contenido">
+                        <strong>Desgaste del régimen (1970)</strong><br>
+                        El Cordobazo debilitó profundamente la dictadura. Onganía fue depuesto en junio de 1970.
+                    </div>
+                </div>
+                <div class="caja rojo">
+                    <div class="caja-titulo">⚔️ Normalización de Violencia</div>
+                    <div class="caja-contenido">
+                        <strong>Violencia política aceptada socialmente</strong><br>
+                        Represión se vuelve más sofisticada. Desapariciones forzadas. Escalada de conflictividad.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: IMPACTO A LARGO PLAZO -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">📊</span>
+                <h2>Impacto a Largo Plazo (1970-1976)</h2>
+            </div>
+            <div class="cajas-grid tres">
+                <div class="caja azul">
+                    <div class="caja-titulo">🕊️ Apertura Política</div>
+                    <div class="caja-contenido">
+                        <strong>Fin de la represión absoluta</strong><br>
+                        Transición política gradual. Normalización institucional que llevó al retorno del peronismo en 1973.
+                    </div>
+                </div>
+                <div class="caja verde">
+                    <div class="caja-titulo">🗳️ Retorno del Peronismo</div>
+                    <div class="caja-contenido">
+                        <strong>Transformación política nacional</strong><br>
+                        Elecciones democráticas en 1973. Retorno de Juan Domingo Perón. Restauración de libertades.
+                    </div>
+                </div>
+                <div class="caja purpura">
+                    <div class="caja-titulo">⚡ Escalada de Conflicto</div>
+                    <div class="caja-contenido">
+                        <strong>Violencia política sistematizada</strong><br>
+                        Radicalización de movimientos. Surgimiento de organizaciones revolucionarias. Lucha armada.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6: ACTORES, SOLUCIONES Y CONSECUENCIAS -->
+        <div class="seccion">
+            <div class="seccion-titulo">
+                <span class="seccion-icon">🎯</span>
+                <h2>Actores, Soluciones y Consecuencias a Largo Plazo</h2>
+            </div>
+            
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; color: #8B0000; margin-bottom: 15px; text-transform: uppercase;">👥 Actores Interpelados</h3>
+            <div class="cajas-grid tres" style="margin-bottom: 30px;">
+                <div class="caja purpura">
+                    <div class="caja-titulo">🏭 Movimientos Obreros</div>
+                    <div class="caja-contenido">SMATA, sindicatos de Luz y Fuerza. Lucha por autonomía sindical y derechos laborales.</div>
+                </div>
+                <div class="caja azul">
+                    <div class="caja-titulo">🎓 Movimientos Estudiantiles</div>
+                    <div class="caja-contenido">Autonomía universitaria. Contra intervención militar. Radicalización política.</div>
+                </div>
+                <div class="caja naranja">
+                    <div class="caja-titulo">⚖️ Gobiernos</div>
+                    <div class="caja-contenido">Represión estatal. Onganía enfrenta el desafío más grande a su autoridad.</div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; color: #8B0000; margin-bottom: 15px; text-transform: uppercase;">⚔️ Soluciones Propuestas</h3>
+            <div class="cajas-grid cinco" style="margin-bottom: 30px;">
+                <div class="caja verde">
+                    <div class="caja-titulo">🕊️ Pacífica</div>
+                    <div class="caja-contenido">Diálogo y negociación entre actores</div>
+                </div>
+                <div class="caja azul">
+                    <div class="caja-titulo">💬 Diálogo</div>
+                    <div class="caja-contenido">Comunicación entre gobierno y movimientos</div>
+                </div>
+                <div class="caja purpura">
+                    <div class="caja-titulo">🤝 Negociación</div>
+                    <div class="caja-contenido">Acuerdos y compromisos políticos</div>
+                </div>
+                <div class="caja naranja">
+                    <div class="caja-titulo">⚡ Violenta</div>
+                    <div class="caja-contenido">Confrontación y lucha armada</div>
+                </div>
+                <div class="caja rojo">
+                    <div class="caja-titulo">⚔️ Guerra</div>
+                    <div class="caja-contenido">Conflicto armado sistematizado</div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; color: #8B0000; margin-bottom: 15px; text-transform: uppercase;">📊 Consecuencias a Largo Plazo (1970-1976)</h3>
+            <div class="cajas-grid cuatro">
+                <div class="caja rojo">
+                    <div class="caja-titulo">🕊️ Apertura Política</div>
+                    <div class="caja-contenido">Fin de represión absoluta. Transición democrática.</div>
+                </div>
+                <div class="caja azul">
+                    <div class="caja-titulo">🗳️ Retorno del Peronismo</div>
+                    <div class="caja-contenido">Transformación política nacional. Elecciones 1973.</div>
+                </div>
+                <div class="caja verde">
+                    <div class="caja-titulo">⚡ Escalada de Conflicto</div>
+                    <div class="caja-contenido">Violencia política sistematizada. Lucha armada.</div>
+                </div>
+                <div class="caja purpura">
+                    <div class="caja-titulo">🚩 Radicalización Social</div>
+                    <div class="caja-contenido">Nuevas organizaciones revolucionarias. Movimientos de izquierda.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cordobazo - Mapa Conceptual Interactivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .asistente-panel {
+            width: 350px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .asistente-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 15px;
+        }
+
+        .asistente-icon {
+            font-size: 32px;
+        }
+
+        .asistente-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .asistente-mensaje {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            border-left: 4px solid #FFD93D;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        .asistente-botones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-asistente {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .btn-asistente:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .btn-asistente.activo {
+            background: #FFD93D;
+            color: #667eea;
+            border-color: #FFD93D;
+        }
+
+        .fondo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background-image: url('images/AaAZGGwpatTs.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            z-index: 0;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 1;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #8B0000;
+            margin-bottom: 8px;
+        }
+
+        .titulo p {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .mapa-estructura {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .nivel-1 {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .burbuja-central {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(139, 0, 0, 0.4);
+            border: 4px solid white;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .burbuja-central:hover {
+            transform: scale(1.08);
+        }
+
+        .burbuja-central h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .burbuja-central p {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .flecha-abajo {
+            font-size: 28px;
+            color: #8B0000;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nivel-2, .nivel-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+        }
+
+        .seccion-nivel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .burbuja-grande {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .burbuja-grande:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+        }
+
+        .burbuja-grande.causas {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+            color: white;
+        }
+
+        .burbuja-grande.protagonistas {
+            background: linear-gradient(135deg, #4ECDC4 0%, #6FE7D9 100%);
+            color: white;
+        }
+
+        .burbuja-grande.proceso {
+            background: linear-gradient(135deg, #95E1D3 0%, #B8F3E8 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-grande.consecuencias {
+            background: linear-gradient(135deg, #FFD93D 0%, #FFE66D 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-grande.soluciones {
+            background: linear-gradient(135deg, #A8E6CF 0%, #C8F7E4 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-grande.actores {
+            background: linear-gradient(135deg, #B19CD9 0%, #D4A5D9 100%);
+            color: white;
+        }
+
+        .burbuja-titulo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .burbuja-contenido {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .subnivel {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .burbuja-pequena {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 2px solid white;
+            font-size: 9px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .burbuja-pequena:hover {
+            transform: scale(1.1);
+        }
+
+        .burbuja-pequena strong {
+            font-weight: 700;
+            font-size: 9px;
+            margin-bottom: 3px;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a2e;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .burbuja-pequena:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* COLORES */
+        .burbuja-pequena.causa1 {
+            background: linear-gradient(135deg, #FF8A80 0%, #FFAB91 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa2 {
+            background: linear-gradient(135deg, #FF7043 0%, #FF8A65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.causa3 {
+            background: linear-gradient(135deg, #F4511E 0%, #FF6E40 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.prot1 {
+            background: linear-gradient(135deg, #26C6DA 0%, #4DD0E1 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.prot2 {
+            background: linear-gradient(135deg, #00BCD4 0%, #00ACC1 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc1 {
+            background: linear-gradient(135deg, #81C784 0%, #A5D6A7 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc2 {
+            background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.proc3 {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.cons1 {
+            background: linear-gradient(135deg, #FDD835 0%, #FFEE58 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-pequena.cons2 {
+            background: linear-gradient(135deg, #FBC02D 0%, #FDD835 100%);
+            color: #1a1a2e;
+        }
+
+        .burbuja-pequena.sol1 {
+            background: linear-gradient(135deg, #7CB342 0%, #9CCC65 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.sol2 {
+            background: linear-gradient(135deg, #558B2F 0%, #7CB342 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act1 {
+            background: linear-gradient(135deg, #AB47BC 0%, #BA68C8 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act2 {
+            background: linear-gradient(135deg, #9C27B0 0%, #AB47BC 100%);
+            color: white;
+        }
+
+        .burbuja-pequena.act3 {
+            background: linear-gradient(135deg, #8E24AA 0%, #9C27B0 100%);
+            color: white;
+        }
+
+        @media (max-width: 1400px) {
+            body {
+                flex-direction: column;
+            }
+
+            .asistente-panel {
+                width: 100%;
+                max-height: 200px;
+            }
+
+            .main-container {
+                max-height: calc(100vh - 250px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 20px;
+            }
+
+            .titulo h1 {
+                font-size: 32px;
+            }
+
+            .nivel-2, .nivel-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .asistente-panel {
+                width: 100%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- PANEL ASISTENTE -->
+    <div class="asistente-panel">
+        <div class="asistente-header">
+            <div class="asistente-icon">🤖</div>
+            <h3>Asistente Virtual</h3>
+        </div>
+
+        <div class="asistente-mensaje" id="mensajeAsistente">
+            ¡Hola! Soy tu asistente virtual. Haz clic en cualquier burbuja del mapa para aprender más sobre el Cordobazo. Puedo guiarte a través de las causas, protagonistas, proceso, consecuencias, soluciones y actores involucrados.
+        </div>
+
+        <div class="asistente-botones">
+            <button class="btn-asistente" onclick="mostrarGuia('inicio')">📍 Comenzar Guía</button>
+            <button class="btn-asistente" onclick="mostrarGuia('causas')">📋 Causas</button>
+            <button class="btn-asistente" onclick="mostrarGuia('protagonistas')">👥 Protagonistas</button>
+            <button class="btn-asistente" onclick="mostrarGuia('proceso')">⚡ Proceso</button>
+            <button class="btn-asistente" onclick="mostrarGuia('consecuencias')">🔥 Consecuencias</button>
+            <button class="btn-asistente" onclick="mostrarGuia('soluciones')">⚔️ Soluciones</button>
+            <button class="btn-asistente" onclick="mostrarGuia('actores')">🎯 Actores</button>
+        </div>
+    </div>
+
+    <!-- MAPA CONCEPTUAL -->
+    <div class="main-container">
+        <div class="contenido">
+            <div class="titulo">
+                <h1>🔥 EL CORDOBAZO 🔥</h1>
+                <p>29 de mayo de 1969 | Mapa Conceptual Interactivo</p>
+            </div>
+
+            <div class="mapa-estructura">
+                <!-- NIVEL 1: CENTRO -->
+                <div class="nivel-1">
+                    <div class="burbuja-central" onclick="mostrarGuia('cordobazo')">
+                        <h2>CORDOBAZO</h2>
+                        <p>29 Mayo 1969</p>
+                    </div>
+                </div>
+
+                <div class="flecha-abajo">⬇️ ⬇️ ⬇️</div>
+
+                <!-- NIVEL 2 -->
+                <div class="nivel-2">
+                    <!-- CAUSAS -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande causas" onclick="mostrarGuia('causas')">
+                            <div class="burbuja-titulo">📋 CAUSAS</div>
+                            <div class="burbuja-contenido">Políticas<br>Económicas<br>Sociales</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena causa1" onclick="mostrarGuia('causa1')">
+                                <strong>Control<br>Político</strong><br>Represión Dictadura
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena causa2" onclick="mostrarGuia('causa2')">
+                                <strong>Ajuste<br>Económico</strong><br>Inflación 40%
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena causa3" onclick="mostrarGuia('causa3')">
+                                <strong>Represión<br>Estatal</strong><br>Violencia Masiva
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROTAGONISTAS -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande protagonistas" onclick="mostrarGuia('protagonistas')">
+                            <div class="burbuja-titulo">👥 PROTAGONISTAS</div>
+                            <div class="burbuja-contenido">Obreros<br>Estudiantes<br>Sindicatos</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena prot1" onclick="mostrarGuia('prot1')">
+                                <strong>Movimiento<br>Obrero</strong><br>SMATA Tosco
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena prot2" onclick="mostrarGuia('prot2')">
+                                <strong>Movimiento<br>Estudiantil</strong><br>Autonomía Univ.
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROCESO -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande proceso" onclick="mostrarGuia('proceso')">
+                            <div class="burbuja-titulo">⚡ PROCESO</div>
+                            <div class="burbuja-contenido">Escalada<br>Conflicto<br>Ocupación</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena proc1" onclick="mostrarGuia('proc1')">
+                                <strong>Paro<br>General</strong><br>37 horas
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena proc2" onclick="mostrarGuia('proc2')">
+                                <strong>Marchas<br>Conjuntas</strong><br>Masivas
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena proc3" onclick="mostrarGuia('proc3')">
+                                <strong>Levantamiento<br>Masivo</strong><br>20 horas
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flecha-abajo">⬇️ ⬇️ ⬇️</div>
+
+                <!-- NIVEL 3 -->
+                <div class="nivel-3">
+                    <!-- CONSECUENCIAS -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande consecuencias" onclick="mostrarGuia('consecuencias')">
+                            <div class="burbuja-titulo">🔥 CONSECUENCIAS</div>
+                            <div class="burbuja-contenido">Inmediatas<br>Largo Plazo<br>Legado</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena cons1" onclick="mostrarGuia('cons1')">
+                                <strong>Caída<br>Onganía</strong><br>1970
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena cons2" onclick="mostrarGuia('cons2')">
+                                <strong>Violencia<br>Normalizada</strong><br>Represión
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOLUCIONES -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande soluciones" onclick="mostrarGuia('soluciones')">
+                            <div class="burbuja-titulo">⚔️ SOLUCIONES</div>
+                            <div class="burbuja-contenido">Pacífica<br>Diálogo<br>Violenta</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena sol1" onclick="mostrarGuia('sol1')">
+                                <strong>Pacífica</strong><br>Diálogo
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena sol2" onclick="mostrarGuia('sol2')">
+                                <strong>Violenta</strong><br>Lucha Armada
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTORES -->
+                    <div class="seccion-nivel">
+                        <div class="burbuja-grande actores" onclick="mostrarGuia('actores')">
+                            <div class="burbuja-titulo">🎯 ACTORES</div>
+                            <div class="burbuja-contenido">Movimientos<br>Gobiernos<br>Interpelados</div>
+                        </div>
+                        <div class="subnivel">
+                            <div class="burbuja-pequena act1" onclick="mostrarGuia('act1')">
+                                <strong>Movimientos<br>Obreros</strong><br>SMATA
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena act2" onclick="mostrarGuia('act2')">
+                                <strong>Movimientos<br>Estudiantiles</strong><br>Universidad
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                            <div class="burbuja-pequena act3" onclick="mostrarGuia('act3')">
+                                <strong>Gobiernos</strong><br>Represión
+                                <div class="tooltip">Haz clic para más detalles</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const informacion = {
+            inicio: {
+                titulo: "Bienvenida",
+                mensaje: "¡Hola! Soy tu asistente virtual. Te guiaré a través del Cordobazo, uno de los eventos más importantes de la historia argentina. Puedes hacer clic en cualquier burbuja para aprender más detalles. ¿Por dónde quieres empezar?"
+            },
+            cordobazo: {
+                titulo: "🔥 El Cordobazo",
+                mensaje: "El Cordobazo fue una insurrección popular masiva que ocurrió el 29 de mayo de 1969 en Córdoba, Argentina. Fue un punto de quiebre en la historia argentina que debilitó la dictadura de Onganía y marcó el inicio de una nueva etapa de conflictividad política. Más de 20 personas murieron durante los enfrentamientos."
+            },
+            causas: {
+                titulo: "📋 Causas Estructurales",
+                mensaje: "El Cordobazo no fue espontáneo. Fue resultado de tres causas principales: 1) Control político represivo de la dictadura de Onganía (1966-1970), 2) Ajuste económico con inflación del 40% sin aumento de salarios, 3) Represión estatal constante que generó radicalización masiva. Estas causas convergieron en mayo de 1969."
+            },
+            causa1: {
+                titulo: "🏛️ Control Político",
+                mensaje: "La dictadura de Onganía (1966-1970) eliminó completamente las libertades democráticas. Prohibió actividad política, manifestaciones, huelgas. Intervino universidades, eliminó autonomía universitaria. El gobierno no tenía legitimidad democrática y gobernaba por represión. Esta falta de libertades fue una de las causas principales del descontento."
+            },
+            causa2: {
+                titulo: "💰 Ajuste Económico",
+                mensaje: "El gobierno implementó un ajuste económico brutal: congelamiento de salarios durante años mientras la inflación alcanzaba el 40%. Los trabajadores perdían poder adquisitivo constantemente. El 12 de mayo de 1969, el gobierno suprimió el 'sábado inglés' (media jornada laboral), lo que fue la gota que rebalsó el vaso para los obreros cordobeses."
+            },
+            causa3: {
+                titulo: "⚡ Represión Estatal",
+                mensaje: "La represión constante contra trabajadores y estudiantes generó radicalización masiva. Había antecedentes de levantamientos en Corrientes y Rosario. La represión no disuadía, sino que radicalizaba más a la población. Cuando la policía intentó reprimir las marchas el 29 de mayo, esto desencadenó una insurrección popular sin precedentes."
+            },
+            protagonistas: {
+                titulo: "👥 Protagonistas Principales",
+                mensaje: "El Cordobazo fue protagonizado por una alianza estratégica entre dos movimientos: el movimiento obrero (especialmente SMATA con líderes como Tosco y Torres) y el movimiento estudiantil. Esta unidad entre obreros y estudiantes fue histórica y fue clave para el éxito del levantamiento."
+            },
+            prot1: {
+                titulo: "🔧 Movimiento Obrero",
+                mensaje: "El movimiento obrero cordobés tenía una larga tradición de lucha. SMATA (Sindicato de Mecánicos Automotrices) fue el principal convocante del paro. Agustín Tosco (Luz y Fuerza) representaba la línea clasista y revolucionaria. Elpidio Torres (SMATA) representaba el peronismo tradicional. Ambos lideraron el paro general de 37 horas que desencadenó el levantamiento."
+            },
+            prot2: {
+                titulo: "🎓 Movimiento Estudiantil",
+                mensaje: "Los estudiantes adhirieron completamente al movimiento obrero. Luchaban por autonomía universitaria contra la intervención militar en educación. Habían sufrido represión previa que los radicalizó. Su participación fue crucial: ocuparon la ciudad junto con los obreros, bloquearon calles, enfrentaron a la policía. La alianza obrero-estudiantil fue el motor del Cordobazo."
+            },
+            proceso: {
+                titulo: "⚡ Proceso: Escalada del Conflicto",
+                mensaje: "El Cordobazo no fue un evento aislado sino una escalada de conflicto que comenzó con un paro general y derivó en insurrección popular. El proceso fue: 1) Paro general de 37 horas (26-29 mayo), 2) Marchas masivas de obreros y estudiantes, 3) Levantamiento masivo sin control policial. Todo sucedió en 20 horas de ocupación de la ciudad."
+            },
+            proc1: {
+                titulo: "📢 Paro General",
+                mensaje: "El 26 de mayo, en plenarios sindicales, se decidió convocar a un paro general de 37 horas. SMATA y Luz y Fuerza coordinaron con la CGT. El paro fue masivo: fábricas cerradas, transporte parado, comercios cerrados. La movilización sindical fue la base que permitió la ocupación de las calles. El paro general fue la chispa que encendió el fuego."
+            },
+            proc2: {
+                titulo: "🚶 Marchas Conjuntas",
+                mensaje: "El 29 de mayo, obreros y estudiantes marcharon juntos por las calles de Córdoba. Las marchas eran masivas, pacíficas al principio. Ocuparon el centro de la ciudad. La unidad de obreros y estudiantes fue impresionante. Cantaban, levantaban carteles, exigían sus demandas. La policía intentó reprimir, lo que escaló el conflicto."
+            },
+            proc3: {
+                titulo: "🔥 Levantamiento Masivo",
+                mensaje: "Cuando la policía intentó reprimir las marchas, especialmente tras la muerte de Máximo Mena (un joven manifestante), la situación escaló a insurrección popular. Durante 20 horas, la ciudad de Córdoba fue ocupada por el pueblo. Hubo barricadas, enfrentamientos, saqueos. La policía fue desbordada. Fue un levantamiento sin precedentes en Argentina."
+            },
+            consecuencias: {
+                titulo: "🔥 Consecuencias",
+                mensaje: "El Cordobazo tuvo consecuencias inmediatas y a largo plazo. Inmediatas: debilitó profundamente la dictadura de Onganía, quien fue depuesto en junio de 1970. A largo plazo: abrió una etapa de mayor conflictividad política, normalización de violencia, radicalización de movimientos, y finalmente llevó al retorno del peronismo en 1973."
+            },
+            cons1: {
+                titulo: "📉 Caída de Onganía",
+                mensaje: "El Cordobazo fue el golpe más duro a la dictadura de Onganía. El régimen perdió legitimidad. Un año después, en junio de 1970, Onganía fue depuesto. El Cordobazo demostró que la represión no podía controlar indefinidamente al pueblo. Fue un punto de quiebre que mostró la fragilidad del régimen autoritario."
+            },
+            cons2: {
+                titulo: "⚔️ Normalización de Violencia",
+                mensaje: "Paradójicamente, tras el Cordobazo, la represión se volvió más sofisticada pero también más sistemática. La represión se normalizó socialmente. Comenzaron desapariciones forzadas. La violencia política se escaló. El Cordobazo abrió una etapa de mayor conflictividad que duró hasta 1976, cuando se instaló la dictadura militar más brutal de Argentina."
+            },
+            soluciones: {
+                titulo: "⚔️ Soluciones Propuestas",
+                mensaje: "Frente al conflicto del Cordobazo, había diferentes soluciones propuestas: 1) Solución pacífica: diálogo y negociación entre gobierno, obreros y estudiantes. 2) Solución violenta: lucha armada y confrontación directa. El gobierno optó por represión, lo que llevó a la radicalización de movimientos revolucionarios."
+            },
+            sol1: {
+                titulo: "🕊️ Solución Pacífica",
+                mensaje: "La solución pacífica implicaba diálogo entre el gobierno y los movimientos sociales. Algunos sectores proponían negociación para resolver demandas salariales y políticas. Sin embargo, el gobierno de Onganía no estaba dispuesto a dialogar. La represión cerró la puerta a soluciones pacíficas, lo que llevó a la radicalización."
+            },
+            sol2: {
+                titulo: "⚔️ Solución Violenta",
+                mensaje: "Tras el Cordobazo, muchos sectores concluyeron que la lucha pacífica era insuficiente. Surgieron organizaciones revolucionarias que optaron por la lucha armada. Montoneros, ERP y otras organizaciones se radicalizaron. La represión estatal respondió con represión aún más brutal, iniciando una espiral de violencia que duró años."
+            },
+            actores: {
+                titulo: "🎯 Actores Interpelados",
+                mensaje: "El Cordobazo interpelaba a diferentes actores: 1) Movimientos obreros: demandaban salarios y autonomía sindical. 2) Movimientos estudiantiles: demandaban autonomía universitaria. 3) Gobiernos: enfrentaban el desafío más grande a su autoridad. El Cordobazo mostró que la sociedad argentina no aceptaba la represión indefinida."
+            },
+            act1: {
+                titulo: "🏭 Movimientos Obreros",
+                mensaje: "Los movimientos obreros, especialmente SMATA, Luz y Fuerza y otros sindicatos, fueron los protagonistas principales. Demandaban aumento salarial del 40% (equivalente a la inflación), autonomía sindical, fin de represión. El movimiento obrero cordobés tenía tradición de lucha y fue capaz de convocar a toda la ciudad."
+            },
+            act2: {
+                titulo: "🎓 Movimientos Estudiantiles",
+                mensaje: "Los estudiantes universitarios fueron actores clave. Demandaban autonomía universitaria contra la intervención militar. Habían sufrido represión previa. Su participación fue crucial para convertir una huelga obrera en insurrección popular. La alianza obrero-estudiantil fue el motor del Cordobazo."
+            },
+            act3: {
+                titulo: "⚖️ Gobiernos",
+                mensaje: "El gobierno de Onganía fue el actor represivo. Intentó controlar el movimiento con represión policial y militar. Sin embargo, la represión fue insuficiente. El Cordobazo demostró que la represión sola no podía controlar indefinidamente a la sociedad. El gobierno fue debilitado y finalmente depuesto un año después."
+            }
+        };
+
+        function mostrarGuia(tema) {
+            const info = informacion[tema];
+            if (info) {
+                document.getElementById('mensajeAsistente').innerHTML = `<div><strong>${info.titulo}</strong><br><br>${info.mensaje}</div>`;
+                
+                // Marcar botón activo
+                document.querySelectorAll('.btn-asistente').forEach(btn => btn.classList.remove('activo'));
+                event.target.classList.add('activo');
+            }
+        }
+
+        // Mostrar mensaje inicial
+        window.addEventListener('load', function() {
+            mostrarGuia('inicio');
+        });
+    </script>
+</body>
+</html>
+
